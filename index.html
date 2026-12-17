@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3FADC">
+<meta name="description" content="Rubab Botanix — Sunnah-inspired, small-batch handmade cold process soaps made with thoughtfully selected ingredients.">
+<title>Rubab Botanix | Handmade Cold Process Soap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leaf:#F3FADC;--olive:#7EA345;--ink:#000000;
+  --hair:rgba(0,0,0,.18);--hair-light:rgba(243,250,220,.24);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+  --pad:clamp(1.25rem,5vw,4.5rem);--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--leaf);color:var(--ink);font:300 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+[id]{scroll-margin-top:5rem}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--pad)}
+section{padding-block:clamp(5rem,13vw,10rem)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:.98;letter-spacing:-.02em}
+h2{font-size:clamp(2.8rem,8vw,6rem)}
+p+p{margin-top:1.15em}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.muted{opacity:.72}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.35rem;padding:.75rem 1.65rem;background:var(--ink);color:var(--leaf);border:1px solid var(--ink);font-size:.78rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:.35s var(--ease);cursor:pointer}
+.btn:hover{background:var(--olive);border-color:var(--olive);color:var(--ink)}
+.btn.outline{background:transparent;color:inherit;border-color:currentColor}
+.btn.outline:hover{background:var(--ink);border-color:var(--ink);color:var(--leaf)}
+.text-link{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.35rem}
+.text-link:hover{color:var(--olive)}
+/* navigation */
+header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0);border-bottom:1px solid transparent;transition:background .35s,border-color .35s}
+header.scrolled{background:rgba(243,250,220,.94);backdrop-filter:blur(12px);border-color:var(--hair)}
+.nav{height:4.4rem;display:flex;align-items:center;justify-content:space-between}
+.logo{font:400 1.08rem var(--serif);letter-spacing:.27em;text-transform:uppercase;text-decoration:none}
+.nav-links{display:none;align-items:center;gap:2rem}
+.nav-links a{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.nav-links a:hover{color:var(--olive)}
+.menu-btn{width:2.8rem;height:2.8rem;border:0;background:none;display:grid;align-content:center;justify-items:center;gap:6px;cursor:pointer}
+.menu-btn span{width:25px;height:1px;background:var(--ink);transition:.3s}
+.menu-btn[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:40;background:var(--ink);color:var(--leaf);display:flex;flex-direction:column;justify-content:center;padding:6rem var(--pad) 3rem;opacity:0;visibility:hidden;transition:.35s}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu a{font:300 clamp(2.5rem,10vw,4rem)/1.2 var(--serif);text-decoration:none;padding:.45rem 0;border-bottom:1px solid var(--hair-light)}
+.mobile-menu .socials{display:flex;gap:2rem;margin-top:2rem}
+.mobile-menu .socials a{font:300 .8rem var(--sans);border:0;text-transform:uppercase;letter-spacing:.12em}
+@media(min-width:900px){.nav-links{display:flex}.menu-btn,.mobile-menu{display:none}}
+/* hero */
+.hero{padding:0;min-height:100svh;display:flex;align-items:center}
+.hero-grid{width:100%;display:grid;gap:2.5rem;padding-top:7rem;padding-bottom:2rem}
+.hero-copy{position:relative;z-index:2}
+.hero h1{font-size:clamp(4rem,16vw,10rem);line-height:.82}
+.hero h1 em{display:block;font-weight:300;padding-left:.55em}
+.hero-tag{font:italic 300 clamp(1.35rem,4vw,1.8rem)/1.3 var(--serif);margin-top:2rem}
+.hero-desc{max-width:25rem;margin-top:1rem;opacity:.75;font-size:.95rem}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1.5rem;margin-top:2rem}
+.hero-art{position:relative;min-height:340px;aspect-ratio:4/5;overflow:hidden;background:#e5edcf}
+.art-label{position:absolute;left:1.2rem;bottom:1.2rem;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;z-index:2}
+.hero-art svg{width:100%;height:100%;position:absolute;inset:0}
+.hero-note{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair);margin-top:.5rem}
+.hero-note div{padding:1rem .5rem 0 0;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.hero-note div+div{padding-left:.8rem;border-left:1px solid var(--hair)}
+@media(min-width:900px){
+ .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:2rem;padding-top:6rem}
+ .hero h1{font-size:clamp(6rem,10vw,10.5rem);white-space:nowrap}
+ .hero-art{height:min(76vh,800px);aspect-ratio:auto}
+ .hero-note{grid-column:1/-1}
+}
+/* editorial story */
+.story-grid{display:grid;gap:3.5rem;align-items:center}
+.story-visual{position:relative;max-width:600px}
+.story-main-art{aspect-ratio:4/5;background:#e4ebd2;overflow:hidden}
+.story-inset{width:48%;aspect-ratio:1;position:relative;margin:-4rem 0 0 auto;border:8px solid var(--leaf);background:#d3dfb8;overflow:hidden}
+.story-visual svg{width:100%;height:100%}
+.story-copy{max-width:35rem}
+.story-copy h2{margin:1rem 0 2rem}
+.story-copy blockquote{font:italic 300 clamp(1.7rem,4vw,2.4rem)/1.2 var(--serif);border-left:1px solid var(--olive);padding-left:1.25rem;margin:2rem 0}
+@media(min-width:900px){.story-grid{grid-template-columns:1fr 1fr;gap:8vw}.story-copy{padding-top:2rem}}
+/* product collection */
+.collection{background:#edf4dc}
+.section-head{display:flex;flex-direction:column;gap:1.3rem;margin-bottom:3.5rem}
+.section-head p{max-width:27rem;opacity:.75}
+.product-grid{display:grid;gap:3rem}
+.product-card{border:0;background:none;text-align:left;color:inherit;cursor:pointer}
+.product-art{aspect-ratio:4/5;position:relative;overflow:hidden;background:#e1e9d0}
+.product-art svg{width:100%;height:100%;transition:transform 1s var(--ease)}
+.product-card:hover .product-art svg{transform:scale(1.04)}
+.product-info{border-top:1px solid var(--hair);margin-top:1rem;padding-top:1rem;display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem}
+.product-info h3{font-size:clamp(1.65rem,3vw,2.2rem)}
+.product-info .details{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;align-self:end}
+.product-info p{grid-column:1/-1;font-size:.87rem;opacity:.72}
+@media(min-width:800px){.section-head{flex-direction:row;align-items:end;justify-content:space-between}.product-grid{grid-template-columns:repeat(3,1fr);gap:2rem}.product-card:nth-child(2){margin-top:4rem}.product-card:nth-child(3){margin-top:8rem}}
+/* philosophy */
+.dark{background:var(--ink);color:var(--leaf)}
+.philosophy-head{display:grid;gap:2rem;margin-bottom:4rem}
+.arabic{font:300 clamp(4rem,15vw,8rem)/1 var(--serif);color:var(--olive);direction:rtl}
+.pillars{display:grid;gap:0}
+.pillar{padding:1.8rem 0;border-top:1px solid var(--hair-light)}
+.pillar .number{font-size:.7rem;letter-spacing:.15em;color:var(--olive)}
+.pillar h3{font-size:clamp(1.8rem,4vw,2.5rem);margin:.7rem 0}
+.pillar p{max-width:31rem;opacity:.75;font-size:.92rem}
+@media(min-width:900px){.philosophy-head{grid-template-columns:1.2fr .8fr;align-items:end}.pillars{grid-template-columns:repeat(3,1fr);gap:2.5rem}}
+/* ingredients */
+.ingredient-grid{display:grid;gap:3rem}
+.ingredient-list{border-top:1px solid var(--hair)}
+.ingredient{display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;padding:1.45rem 0;border-bottom:1px solid var(--hair)}
+.ingredient-icon{width:2rem;height:2.5rem;color:var(--olive)}
+.ingredient h3{font-size:1.8rem;margin-bottom:.2rem}
+.ingredient p{font-size:.9rem;opacity:.72;max-width:32rem}
+.botanical-art{max-width:300px;width:65%;margin:3rem auto 0}
+.ingredient-motto{font:300 clamp(2.5rem,8vw,6rem)/1.05 var(--serif);margin-top:5rem}
+.ingredient-motto span{display:block}
+.ingredient-motto span:nth-child(2){font-style:italic;padding-left:.7em}
+.ingredient-motto span:nth-child(3){padding-left:1.4em}
+@media(min-width:900px){.ingredient-grid{grid-template-columns:.8fr 1.2fr;gap:8vw}.ingredient-intro{position:sticky;top:7rem;align-self:start}}
+/* founder */
+.founder{background:rgba(126,163,69,.13)}
+.founder-grid{display:grid;gap:3rem;align-items:center}
+.founder-art{aspect-ratio:4/5;background:#e2e9d1;overflow:hidden}
+.founder-art svg{width:100%;height:100%}
+.founder-copy{max-width:36rem}
+.founder-copy h2{margin:1rem 0 2rem}
+.signature{font:italic 300 2rem var(--serif);margin-top:2rem}
+@media(min-width:900px){.founder-grid{grid-template-columns:1.1fr .9fr;gap:8vw}}
+/* contact */
+.contact-grid{display:grid}
+.contact-panel{padding:clamp(4rem,10vw,7rem) var(--pad);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.3rem}
+.contact-panel h2{font-size:clamp(2.6rem,6vw,4.5rem);max-width:12ch}
+.contact-panel p{max-width:25rem;opacity:.78}
+.contact-panel.olive{background:var(--olive)}
+@media(min-width:900px){.contact-grid{grid-template-columns:1fr 1fr}}
+/* footer */
+footer{padding:5rem 0 calc(5rem + env(safe-area-inset-bottom,0))}
+.footer-mark{font:300 clamp(3.5rem,12vw,9rem)/.9 var(--serif);margin-bottom:3rem}
+.footer-cols{display:grid;gap:2rem;border-top:1px solid var(--hair-light);padding-top:2rem}
+.footer-cols h4{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;opacity:.55;margin-bottom:.8rem}
+.footer-cols ul{list-style:none;display:grid;gap:.45rem}
+.footer-cols a{text-decoration:none;font-size:.88rem}
+.footer-cols a:hover{color:var(--olive)}
+.footer-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--hair-light);font-size:.72rem;opacity:.55}
+@media(min-width:800px){.footer-cols{grid-template-columns:1.5fr 1fr 1fr 1fr}}
+/* floating WhatsApp */
+.float-link{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0));z-index:30;width:3.3rem;height:3.3rem;background:var(--ink);color:var(--leaf);display:grid;place-items:center;text-decoration:none;border:1px solid var(--leaf);box-shadow:0 4px 20px #0002}
+.float-link svg{width:1.35rem;height:1.35rem;fill:currentColor}
+/* reveal + modal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+dialog{border:0;padding:0;background:var(--leaf);color:var(--ink);width:min(880px,100%);max-height:92svh;margin:auto;overflow:auto}
+dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}
+.dialog-grid{display:grid;position:relative}
+.dialog-art{aspect-ratio:1;background:#e1e9d0}
+.dialog-art svg{width:100%;height:100%}
+.dialog-copy{padding:2rem var(--pad) 2.5rem}
+.dialog-copy h3{font-size:clamp(2.2rem,6vw,3.5rem)}
+.dialog-copy p{opacity:.75}
+.dialog-close{position:absolute;top:.8rem;right:.8rem;z-index:2;width:2.7rem;height:2.7rem;background:var(--leaf);border:1px solid var(--ink);font-size:1.4rem;cursor:pointer}
+@media(min-width:760px){.dialog-grid{grid-template-columns:1fr 1fr}.dialog-art{height:100%;min-height:440px}.dialog-copy{align-self:center;padding:3rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Rubab Botanix</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#story">Our story</a><a href="#collection">The soaps</a><a href="#philosophy">Our approach</a><a href="#ingredients">Ingredients</a><a href="#founder">Founder</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" id="menuButton" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+  <a href="#story">Our story</a><a href="#collection">The soaps</a><a href="#philosophy">Our approach</a><a href="#ingredients">Ingredients</a><a href="#founder">Founder</a><a href="#contact">Contact</a>
+  <div class="socials"><a class="instagram-link" href="#" target="_blank" rel="noopener">Instagram</a><a class="whatsapp-link" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+</nav>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <p class="eyebrow">A more considered everyday ritual</p>
+   <h1>Made slowly,<em>by hand.</em></h1>
+   <p class="hero-tag">Sunnah-inspired. Modern edition.</p>
+   <p class="hero-desc">Handmade, small-batch cold process soaps created with thoughtfully selected ingredients and intention.</p>
+   <div class="hero-actions"><a class="btn" href="#collection">Explore the collection</a><a class="text-link whatsapp-link" href="#" target="_blank" rel="noopener">Order on WhatsApp</a></div>
+  </div>
+  <div class="hero-art" aria-label="Botanical illustration representing handmade soap">
+   <svg viewBox="0 0 700 850" role="img" aria-hidden="true">
+    <rect width="700" height="850" fill="#e3ebd2"/>
+    <circle cx="520" cy="190" r="150" fill="#F3FADC" opacity=".75"/>
+    <path d="M0 650C150 580 260 700 390 630S590 550 700 610V850H0Z" fill="#cbd9ad"/>
+    <g transform="translate(140 190) rotate(-9 200 250)">
+     <rect x="30" y="80" width="340" height="470" rx="10" fill="#000" opacity=".12"/>
+     <rect x="0" y="55" width="340" height="470" rx="8" fill="#d8cba8"/>
+     <path d="M0 115Q170 80 340 115V525H0Z" fill="#e8dfc6"/>
+     <path d="M0 125Q170 90 340 125" fill="none" stroke="#b9a982" stroke-width="3"/>
+     <text x="170" y="280" text-anchor="middle" font-family="Georgia" font-size="36" fill="#303324" letter-spacing="5">RUBAB</text>
+     <text x="170" y="320" text-anchor="middle" font-family="Arial" font-size="13" fill="#303324" letter-spacing="4">BOTANIX</text>
+     <path d="M110 375H230" stroke="#7EA345" stroke-width="2"/>
+     <text x="170" y="415" text-anchor="middle" font-family="Georgia" font-size="18" fill="#303324">COLD PROCESS</text>
+    </g>
+    <g fill="none" stroke="#7EA345" stroke-width="3" stroke-linecap="round">
+     <path d="M520 730C490 580 530 440 610 320"/>
+     <path d="M535 635C460 625 430 570 435 520C490 520 530 560 535 635Z" fill="#7EA345" fill-opacity=".16"/>
+     <path d="M540 560C600 555 640 510 640 455C585 455 545 500 540 560Z" fill="#7EA345" fill-opacity=".16"/>
+     <path d="M565 450C500 435 475 390 490 345C540 355 570 395 565 450Z" fill="#7EA345" fill-opacity=".16"/>
+     <path d="M585 390C640 370 660 325 645 280C600 300 575 345 585 390Z" fill="#7EA345" fill-opacity=".16"/>
+    </g>
+   </svg>
+   <span class="art-label">Thoughtfully made, in small batches</span>
+  </div>
+  <div class="hero-note"><div>Cold process</div><div>Small batch</div><div>Goat milk soaps</div></div>
+ </div>
+</section>
+
+<section id="story">
+ <div class="wrap story-grid">
+  <div class="story-visual reveal">
+   <div class="story-main-art">
+    <svg viewBox="0 0 600 750" aria-hidden="true">
+     <rect width="600" height="750" fill="#e3ead4"/>
+     <circle cx="180" cy="170" r="120" fill="#F3FADC"/>
+     <path d="M0 590Q160 520 310 600T600 560V750H0Z" fill="#c9d8ad"/>
+     <g transform="translate(150 180) rotate(7 150 200)">
+      <rect x="0" y="0" width="300" height="400" rx="8" fill="#c6b58e"/>
+      <rect x="12" y="12" width="276" height="376" rx="5" fill="#e8dfc8"/>
+      <text x="150" y="190" text-anchor="middle" font-family="Georgia" font-size="27" fill="#353a28" letter-spacing="4">RUBAB</text>
+      <text x="150" y="226" text-anchor="middle" font-family="Arial" font-size="12" fill="#353a28" letter-spacing="3">BOTANIX</text>
+      <path d="M100 260H200" stroke="#7EA345" stroke-width="2"/>
+      <text x="150" y="295" text-anchor="middle" font-family="Georgia" font-size="16" fill="#353a28">HANDMADE SOAP</text>
+     </g>
+     <path d="M55 690C80 580 70 480 25 390M55 620C110 610 140 570 135 520C90 515 60 560 55 620ZM45 535C0 520 -15 480 0 440C35 455 55 490 45 535Z" fill="none" stroke="#7EA345" stroke-width="3"/>
+    </svg>
+   </div>
+   <div class="story-inset">
+    <svg viewBox="0 0 300 300" aria-hidden="true">
+     <rect width="300" height="300" fill="#d2dfb9"/>
+     <path d="M40 250C100 190 120 100 240 40" stroke="#7EA345" stroke-width="3" fill="none"/>
+     <path d="M110 180C55 180 40 140 55 105C95 110 120 145 110 180ZM160 125C160 75 195 50 235 55C230 95 200 125 160 125Z" fill="#7EA345" fill-opacity=".35" stroke="#7EA345" stroke-width="2"/>
+     <circle cx="145" cy="220" r="45" fill="#F3FADC" opacity=".8"/>
+    </svg>
+   </div>
+  </div>
+  <div class="story-copy reveal">
+   <p class="eyebrow">The thought behind each bar</p>
+   <h2>Soap, made unhurried.</h2>
+   <blockquote>“Sunnah-inspired. Modern edition.”</blockquote>
+   <p>Rubab Botanix is built around a simple idea: everyday care can be thoughtful, uncomplicated and made with intention.</p>
+   <p>We make cold process soaps in small batches, giving care to the ingredients we choose and the process behind every bar.</p>
+   <p class="muted">A small-batch practice, made with care in Lahore, Pakistan.</p>
+  </div>
+ </div>
+</section>
+
+<section class="collection" id="collection">
+ <div class="wrap">
+  <div class="section-head reveal">
+   <div><p class="eyebrow">The current collection</p><h2>Everyday, considered.</h2></div>
+   <p>Three goat milk soap variations. Explore each one to learn more and enquire about ordering.</p>
+  </div>
+  <div class="product-grid" id="productGrid">
+   <button class="product-card reveal" data-product="plain">
+    <div class="product-art"><svg viewBox="0 0 500 620" aria-hidden="true"><rect width="500" height="620" fill="#e2e9d3"/><circle cx="370" cy="140" r="100" fill="#F3FADC"/><ellipse cx="250" cy="520" rx="190" ry="30" fill="#000" opacity=".1"/><g transform="translate(90 100) rotate(-7 160 210)"><rect x="0" y="0" width="320" height="420" rx="12" fill="#c9bb9c"/><rect x="12" y="12" width="296" height="396" rx="8" fill="#e9dfc7"/><path d="M12 95Q160 75 308 95" stroke="#b8a77e" stroke-width="2" fill="none"/><text x="160" y="210" text-anchor="middle" font-family="Georgia" font-size="28" fill="#3d402f" letter-spacing="4">RUBAB</text><text x="160" y="245" text-anchor="middle" font-family="Arial" font-size="12" fill="#3d402f" letter-spacing="4">BOTANIX</text><path d="M95 280H225" stroke="#7EA345" stroke-width="2"/><text x="160" y="320" text-anchor="middle" font-family="Georgia" font-size="18" fill="#3d402f">GOAT MILK</text></g></svg></div>
+    <div class="product-info"><h3>Pure Goat Milk</h3><span class="details">Discover ↗</span><p>Unscented · A simple, fragrance-free bar</p></div>
+   </button>
+   <button class="product-card reveal" data-product="charcoal">
+    <div class="product-art"><svg viewBox="0 0 500 620" aria-hidden="true"><rect width="500" height="620" fill="#dce6c8"/><path d="M0 500Q170 430 300 500T500 460V620H0Z" fill="#c3d3a4"/><ellipse cx="250" cy="520" rx="180" ry="28" fill="#000" opacity=".12"/><g transform="translate(95 105) rotate(6 155 200)"><rect width="310" height="410" rx="12" fill="#b9b6a4"/><rect x="12" y="12" width="286" height="386" rx="8" fill
